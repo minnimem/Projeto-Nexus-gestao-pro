@@ -1,6 +1,6 @@
 export function RhRiskPlanPanel({ collaboratorRiskPlan }) {
-  const items = collaboratorRiskPlan.length > 0
-    collaboratorRiskPlan
+  const items = Array.isArray(collaboratorRiskPlan) && collaboratorRiskPlan.length > 0
+    ? collaboratorRiskPlan
     : [{
         key: "collaborators-ok",
         severity: "success",

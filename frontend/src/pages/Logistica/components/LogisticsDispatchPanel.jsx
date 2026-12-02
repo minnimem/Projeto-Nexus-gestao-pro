@@ -14,8 +14,8 @@ export function LogisticsDispatchPanel({
   selectedLogisticsBranchLabel,
 }) {
   const alerts =
-    logisticsDispatchPlan.length > 0
-      logisticsDispatchPlan
+    Array.isArray(logisticsDispatchPlan) && logisticsDispatchPlan.length > 0
+      ? logisticsDispatchPlan
       : [
           {
             key: "dispatch-ok",

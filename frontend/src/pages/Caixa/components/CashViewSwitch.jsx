@@ -1,4 +1,4 @@
-import { Maximize2, Minimize2, ShoppingCart, WalletCards } from "lucide-react";
+import { ClipboardList, Maximize2, Minimize2, WalletCards } from "lucide-react";
 
 export function CashViewSwitch({
   caixa,
@@ -22,15 +22,15 @@ export function CashViewSwitch({
         </button>
       </div>
 
-      <div className="view-switch cash-view-switch" role="tablist" aria-label="Caixa">
+      <div className="view-switch cash-view-switch" role="tablist" aria-label="Caixa e movimentação">
         <button
-          className={cashView === "pdv" ? "active" : ""}
+          className={cashView === "pedidos" ? "active" : ""}
           disabled={!caixa}
-          onClick={() => setCashView("pdv")}
+          onClick={() => setCashView("pedidos")}
           type="button"
         >
-          <ShoppingCart size={17} />
-          PDV Caixa
+          <ClipboardList size={17} />
+          Caixa
         </button>
         <button
           className={cashView === "movimentos" ? "active" : ""}

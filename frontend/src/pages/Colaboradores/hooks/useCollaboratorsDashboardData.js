@@ -63,9 +63,9 @@ export function useCollaboratorsDashboardData({ branchFilter, data, profileFilte
   ];
   const activeUsers = usuarios.filter((usuario) => usuario.ativo !== false && !usuario.bloqueado);
   const userBranchKey = (usuario) => String(usuario.filialId || "EMPRESA");
-  const getUserBranchLabel = (usuario) => usuario.filial
-    || filiais.find((filial) => String(filial.id) === String(usuario.filialId)).nome
-    || "Empresa / sem filial";
+  const getUserBranchLabel = (usuario) => usuario?.filial
+    || filiais.find((filial) => String(filial.id) === String(usuario?.filialId))?.nome
+    || (usuario?.filialId ? "Filial" : "Empresa / sem filial");
   const branchCoverage = branchRows.map((row) => {
     const branchUsers = usuarios.filter((usuario) => userBranchKey(usuario) === String(row.id));
     const activeBranchUsers = branchUsers.filter((usuario) => usuario.ativo !== false && !usuario.bloqueado);

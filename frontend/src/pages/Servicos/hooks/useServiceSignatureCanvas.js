@@ -14,9 +14,10 @@ export function useServiceSignatureCanvas({
   useEffect(() => {
     if (!signatureDraft) return;
     requestAnimationFrame(() => clearSignatureCanvas());
-  }, [signatureDraft.ordem.id]);
+  }, [signatureDraft?.ordem?.id]);
 
   function openSignatureCanvas(ordem) {
+    if (!ordem?.id) return;
     setSignatureDraft({
       ordem,
       nomeResponsavel: ordem.assinaturaClienteNome || ordem.cliente || "",
@@ -85,7 +86,7 @@ export function useServiceSignatureCanvas({
   }
 
   async function handleSubmitDrawnSignature() {
-    if (!signatureDraft.ordem || !signatureDraft.hasDrawn || uploadingAttachment) return;
+    if (!signatureDraft?.ordem?.id || !signatureDraft.hasDrawn || uploadingAttachment) return;
     const canvas = signatureCanvasRef.current;
     if (!canvas) return;
     setUploadingAttachment(`${signatureDraft.ordem.id}-assinatura-canvas`);

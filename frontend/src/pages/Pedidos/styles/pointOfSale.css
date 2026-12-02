@@ -9,7 +9,56 @@
 
 .pos-panel,
 .checkout-panel {
+  min-width: 0;
   min-height: 100%;
+}
+
+.pos-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(340px, 0.75fr);
+  gap: 16px;
+  align-items: start;
+}
+
+.checkout-panel {
+  position: sticky;
+  top: 14px;
+  align-self: start;
+}
+
+.checkout-options {
+  display: grid;
+  gap: 12px;
+  padding: 14px 0;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+
+.checkout-payment-choice {
+  display: grid;
+  gap: 7px;
+}
+
+.checkout-payment-choice select {
+  min-height: 42px;
+  width: 100%;
+  padding: 0 12px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  color: var(--ink);
+  background: #fff;
+  font: inherit;
+  font-weight: 800;
+}
+
+.app-shell.theme-dark .checkout-options {
+  border-color: rgba(82, 102, 136, 0.42);
+}
+
+.app-shell.theme-dark .checkout-payment-choice select {
+  color: #f8fbff;
+  border-color: rgba(82, 102, 136, 0.5);
+  background: rgba(15, 23, 42, 0.78);
 }
 
 .pos-form-grid {
@@ -19,13 +68,148 @@
   margin-bottom: 14px;
 }
 
+.delivery-control {
+  min-width: 0;
+  display: grid;
+  align-content: start;
+  gap: 7px;
+}
+
+.delivery-options {
+  min-width: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+  padding: 4px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: #f1f5f9;
+}
+
+.delivery-options button {
+  min-width: 0;
+  min-height: 42px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 7px 10px;
+  border: 1px solid transparent;
+  border-radius: 9px;
+  color: #475569;
+  background: transparent;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 900;
+  line-height: 1.25;
+  text-align: center;
+  cursor: pointer;
+  transition: color 0.15s ease, background 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.delivery-options button svg {
+  flex: 0 0 auto;
+}
+
+.delivery-options button:hover {
+  color: #1d4ed8;
+  background: rgba(255, 255, 255, 0.7);
+}
+
+.delivery-options button.active {
+  color: #fff;
+  border-color: rgba(29, 78, 216, 0.12);
+  background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+  box-shadow: 0 5px 12px rgba(37, 99, 235, 0.2);
+}
+
+.delivery-options button:focus-visible {
+  outline: 3px solid rgba(37, 99, 235, 0.28);
+  outline-offset: 2px;
+}
+
+.app-shell.theme-dark .delivery-options {
+  border-color: rgba(82, 102, 136, 0.5);
+  background: rgba(15, 23, 42, 0.78);
+}
+
+.app-shell.theme-dark .delivery-options button {
+  color: #cbd5e1;
+}
+
+.app-shell.theme-dark .delivery-options button:hover:not(.active) {
+  background: rgba(30, 41, 59, 0.86);
+}
+
 .product-search {
   margin-top: 2px;
+}
+
+.product-picker-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 8px;
+}
+
+.product-picker-header > div {
+  min-width: 0;
+  display: grid;
+  gap: 3px;
+}
+
+.product-picker-header strong {
+  color: var(--ink);
+  font-size: 14px;
+  font-weight: 950;
+}
+
+.product-picker-header small {
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 750;
+}
+
+.product-picker-header > span,
+.cart-count-badge {
+  flex: 0 0 auto;
+  padding: 6px 9px;
+  border: 1px solid rgba(37, 99, 235, 0.16);
+  border-radius: 999px;
+  color: #1d4ed8;
+  background: #eff6ff;
+  font-size: 11px;
+  font-weight: 900;
+}
+
+.cart-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.app-shell.theme-dark .product-picker-header strong {
+  color: #f8fbff;
+}
+
+.app-shell.theme-dark .product-picker-header small {
+  color: #aab7cb;
+}
+
+.app-shell.theme-dark .product-picker-header > span,
+.app-shell.theme-dark .cart-count-badge {
+  color: #bfdbfe;
+  border-color: rgba(96, 165, 250, 0.28);
+  background: rgba(30, 64, 175, 0.22);
 }
 
 .product-pick-list {
   display: grid;
   gap: 8px;
+  max-height: min(48vh, 480px);
+  overflow: auto;
+  padding: 2px 4px 2px 0;
 }
 
 .product-pick {
@@ -92,6 +276,8 @@
 .cart-list {
   display: grid;
   gap: 8px;
+  min-width: 0;
+  padding: 2px 0;
 }
 
 .cart-clear-button {
@@ -729,9 +915,26 @@
   .cash-received-grid {
     grid-template-columns: 1fr;
   }
+
+  .checkout-panel {
+    position: static;
+    max-height: none;
+    overflow: visible;
+  }
+
+  .product-pick-list {
+    max-height: 420px;
+  }
 }
 
 @media (max-width: 560px) {
+  .delivery-options button {
+    flex-direction: column;
+    gap: 4px;
+    padding: 8px 5px;
+    font-size: 11px;
+  }
+
   .product-pick,
   .cart-row,
   .sale-summary-meta,

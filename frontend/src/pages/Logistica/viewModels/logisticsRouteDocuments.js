@@ -3,24 +3,24 @@ import { asList, formatCurrency, formatDate, formatNumber, isDateBeforeToday } f
 import { escapeHtml, printHtmlDocument } from "../../../utils/exporters";
 
 export function getRouteDriverName(rota) {
-  return rota.entregador.nome || "Sem entregador";
+  return rota?.entregador?.nome || "Sem entregador";
 }
 
 export function getRouteVehicleLabel(rota) {
-  if (!rota.veiculo) return "Sem veículo";
+  if (!rota?.veiculo) return "Sem veículo";
   return [rota.veiculo.placa, rota.veiculo.modelo].filter(Boolean).join(" / ");
 }
 
 export function getRouteStatus(rota) {
-  return String(rota.status || "ABERTA").toUpperCase();
+  return String(rota?.status || "ABERTA").toUpperCase();
 }
 
 export function getRouteDeliveryCount(rota) {
-  return Number(rota.quantidadeEntregas || 0);
+  return Number(rota?.quantidadeEntregas || 0);
 }
 
 export function getDeliveryCustomer(entrega) {
-  return entrega.clienteNome || entrega.nomeCliente || entrega.cliente || entrega.pedido.cliente || "Cliente não informado";
+  return entrega.clienteNome || entrega.nomeCliente || entrega.cliente || entrega.pedido?.cliente || "Cliente não informado";
 }
 
 export function getDeliveryOrderNumber(entrega) {
@@ -28,17 +28,18 @@ export function getDeliveryOrderNumber(entrega) {
 }
 
 export function getDeliveryAddress(entrega) {
-  return entrega.enderecoEntrega || entrega.endereco || entrega.pedido.enderecoEntrega || entrega.pedido.clienteEndereco || "Sem endereço";
+  return entrega.enderecoEntrega || entrega.endereco || entrega.pedido?.enderecoEntrega || entrega.pedido?.clienteEndereco || "Sem endereço";
 }
 
 export function getDeliveryBranchLabel(entrega) {
-  return entrega.filial || entrega.pedido.filial || "Empresa / sem filial";
+  return entrega.filial || entrega.pedido?.filial || "Empresa / sem filial";
 }
 
 export function getDeliveryOperationalStatus(entrega, route = null) {
+  if (!entrega) return "PENDENTE";
   const status = normalizeStatus(entrega.status || "PENDENTE");
   const routeStatus = getRouteStatus(route);
-  const routeDate = route.dataRota || entrega.dataEntrega || entrega.dataPrevista;
+  const routeDate = route?.dataRota || entrega.dataEntrega || entrega.dataPrevista;
   const isDelayed = routeDate && isDateBeforeToday(routeDate);
 
   if (["CANCELADO", "CANCELADA"].includes(status)) return "CANCELADO";
@@ -95,8 +96,8 @@ export function printDeliveryReceipt(entrega, route = null, companyName = "Nexus
 }
 
 export function getRoutePaymentLabel(rota) {
-  if (rota.pagamentoEntrega === "PAGAR_NA_ENTREGA") return "Receber na entrega";
-  if (rota.pagamentoEntrega === "RECEBER_RETORNO") return "Receber no retorno";
+  if (rota?.pagamentoEntrega === "PAGAR_NA_ENTREGA") return "Receber na entrega";
+  if (rota?.pagamentoEntrega === "RECEBER_RETORNO") return "Receber no retorno";
   return "Já pago";
 }
 
@@ -140,7 +141,7 @@ export function printRouteManifest(rota, companyName = "Nexus One") {
         <div><span>Filial</span><strong>${escapeHtml(branchLabel)}</strong></div>
         <div><span>Status</span><strong>${escapeHtml(getRouteStatus(rota))}</strong></div>
         <div><span>Motorista</span><strong>${escapeHtml(getRouteDriverName(rota))}</strong></div>
-        <div><span>Telefone</span><strong>${escapeHtml(rota.entregador.telefone || "-")}</strong></div>
+        <div><span>Telefone</span><strong>${escapeHtml(rota.entregador?.telefone || "-")}</strong></div>
         <div><span>Veículo</span><strong>${escapeHtml(getRouteVehicleLabel(rota))}</strong></div>
         <div><span>Pagamento</span><strong>${escapeHtml(getRoutePaymentLabel(rota))}</strong></div>
         <div><span>Entregas previstas</span><strong>${escapeHtml(formatNumber(getRouteDeliveryCount(rota)))}</strong></div>

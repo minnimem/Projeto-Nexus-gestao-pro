@@ -7,7 +7,7 @@ export function useFiscalConsultActions({
   setSavingOrderAction,
 }) {
   async function handleConsultFiscalHomologation(pedido) {
-    const documento = getLatestFiscalDocument(pedido);
+    const documento = getLatestFiscalDocument(pedido) || {};
     if (!documento.id) {
       setOrderMessage({ type: "error", text: "Este pedido ainda não possui documento fiscal para consulta." });
       return;

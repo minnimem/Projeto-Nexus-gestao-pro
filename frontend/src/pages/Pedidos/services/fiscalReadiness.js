@@ -1,7 +1,7 @@
 export function getFiscalReadinessData({ fiscalControlOrders, getLatestFiscalDocument }) {
   function getFiscalRealConclusion(pedido) {
     const documento = getLatestFiscalDocument(pedido);
-    if (!documento.id) {
+    if (!documento?.id) {
       return {
         status: "SEM_DOCUMENTO",
         label: "Aguardando homologação",

@@ -11,7 +11,7 @@ export function useFiscalPendenciesActions({
   updateFiscalStatus,
 }) {
   async function handleDownloadFiscalPendencies(pedido) {
-    const documento = getLatestFiscalDocument(pedido);
+    const documento = getLatestFiscalDocument(pedido) || {};
     if (!documento.id || !documento.possuiPendenciasFiscais) {
       setOrderMessage({ type: "error", text: "Este pedido não possui pendências fiscais registradas." });
       return;

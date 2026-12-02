@@ -28,17 +28,16 @@ export function CashPaymentColumn({
   receivingOrder,
   selectedPendingOrder,
 }) {
+  const hasSelectedOrder = Boolean(selectedPendingOrder?.id);
+  const hasOrderItems = Array.isArray(selectedPendingOrder?.itens)
+    && selectedPendingOrder.itens.some((item) => Number(item.quantidade || 0) > 0);
+  const hasPaymentMethod = Boolean(paymentForm?.metodoPagamento);
+
   return (
     <div className="cash-payment-column">
       <div className="cash-pos-column-label payment">
-        <span>Pagamento</span>
-        <strong>Pix, cartao, dinheiro e resumo</strong>
-      </div>
-      <div className="cash-shortcut-strip">
-        <span><kbd>F2</kbd> pedidos</span>
-        <span><kbd>F3-F7</kbd> metodo</span>
-        <span><kbd>F10</kbd> cobrar</span>
-        <span><kbd>F8</kbd> receber</span>
+        <span>Forma de pagamento</span>
+        <strong>Selecione como receber</strong>
       </div>
       <div className="sale-summary-total">
         <span>Total a receber</span>
@@ -49,14 +48,16 @@ export function CashPaymentColumn({
         <span>Confirmacao</span>
         <strong>{getPaymentMethodLabel(paymentForm.metodoPagamento)}</strong>
         <small>
-          {["PIX", "BOLETO"].includes(paymentForm.metodoPagamento)
+          {!hasSelectedOrder
+            ? "Selecione uma venda pendente para receber."
+            : ["PIX", "BOLETO"].includes(paymentForm.metodoPagamento)
             ?
             chargeGeneratedForOrder
               ?
               "Cobranca gerada para este pedido."
-              : "Gere a cobranca antes de concluir."
+              : "Gere a cobrança se o cliente pagar pelo link."
             : paymentForm.metodoPagamento === "DINHEIRO" && cashReceiveBlocked ?
-              "Informe valor recebido igual ou maior que o total."
+              "Informe o valor recebido para conferir o troco."
               : "Pronto para receber no caixa."}
         </small>
       </div>
@@ -158,7 +159,7 @@ export function CashPaymentColumn({
         )}
       </div>
 
-      {["PIX", "BOLETO"].includes(paymentForm.metodoPagamento) && (
+      {hasSelectedOrder && ["PIX", "BOLETO"].includes(paymentForm.metodoPagamento) && (
         <div className="charge-box cash-charge-box">
           <div className="cash-charge-status">
             <span>{paymentForm.metodoPagamento === "PIX" ? "Pix operacional" : "Boleto operacional"}</span>
@@ -175,7 +176,7 @@ export function CashPaymentColumn({
           </div>
           <button
             className="checkout-button secondary"
-            disabled={!canOperate || !caixa || generatingCharge === selectedPendingOrder.id}
+            disabled={!canOperate || !caixa || !hasSelectedOrder || generatingCharge === selectedPendingOrder.id}
             onClick={() => onGenerateCharge(selectedPendingOrder.id)}
             type="button"
           >
@@ -243,18 +244,20 @@ export function CashPaymentColumn({
 
       <button
         className="checkout-button"
-        disabled={!canOperate || !caixa || receivingOrder === selectedPendingOrder.id || paymentReceiveBlocked}
+        disabled={!canOperate || !caixa || !hasSelectedOrder || !hasOrderItems || !hasPaymentMethod || receivingOrder === selectedPendingOrder.id}
         onClick={() => onReceiveOrder(selectedPendingOrder.id)}
         type="button"
       >
         {receivingOrder === selectedPendingOrder.id ? <Loader2 className="spin" size={17} /> : <CreditCard size={17} />}
-        {receivingOrder === selectedPendingOrder.id ?
-          "Recebendo..."
-          : cashReceiveBlocked
-            ? "Informe valor recebido"
-            : chargeReceiveBlocked
-              ? `Gerar ${paymentForm.metodoPagamento === "PIX" ? "Pix" : "boleto"} primeiro`
-              : "Receber pagamento"}
+        {receivingOrder === selectedPendingOrder.id
+          ? "Finalizando venda..."
+          : !hasSelectedOrder
+            ? "Selecione uma venda"
+            : !hasOrderItems
+              ? "Adicione produtos à venda"
+              : !hasPaymentMethod
+                ? "Selecione forma de pagamento"
+                : "Finalizar venda"}
         {receivingOrder !== selectedPendingOrder.id && <kbd>F8</kbd>}
       </button>
     </div>

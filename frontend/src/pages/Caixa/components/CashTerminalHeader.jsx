@@ -9,11 +9,11 @@ export function CashTerminalHeader({
   return (
     <section className="cash-terminal-head">
       <div className="cash-terminal-title">
-        <strong>CAIXA LIVRE - VENDA</strong>
-        <span>PDV: {caixa.id || "aguardando"} | Operador: {caixa.usuarioNome || caixa.usuarioLogin || session.usuario || session.login || "-"}</span>
+        <strong>RECEBIMENTO DE VENDAS</strong>
+        <span>Caixa: {caixa?.id || "aguardando abertura"} | Operador: {caixa?.usuarioNome || caixa?.usuarioLogin || session.usuario || session.login || "-"}</span>
       </div>
       <div className="cash-terminal-status">
-        <span className={caixa ? "online" : "offline"}>{caixa.status || "SEM CAIXA"}</span>
+        <span className={caixa ? "online" : "offline"}>{caixa?.status || "SEM CAIXA"}</span>
       </div>
       <button
         className="cash-fullscreen-button"

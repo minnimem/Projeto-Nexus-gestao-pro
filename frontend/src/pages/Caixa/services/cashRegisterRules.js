@@ -52,6 +52,10 @@ export function validateCashPaymentReceive({
   if (!caixa?.id) return { error: "Abra um caixa antes de receber pagamentos." };
   if (!canOperate) return { error: "Perfil sem permissão para operar o caixa." };
   if (!selectedPendingOrder?.id) return { error: "Selecione um pedido pendente para receber." };
+  const hasOrderItems = Array.isArray(selectedPendingOrder.itens)
+    && selectedPendingOrder.itens.some((item) => Number(item.quantidade || 0) > 0);
+  if (!hasOrderItems) return { error: "Adicione pelo menos um produto antes de finalizar a venda." };
+  if (!receivePaymentForm?.metodoPagamento) return { error: "Selecione uma forma de pagamento." };
   if (Number(selectedOrderTotal || 0) <= 0) return { error: "Pedido sem valor para recebimento." };
 
   const isMixedReceive = receivePaymentForm.metodoPagamento === "MISTO";
@@ -84,8 +88,11 @@ export function getCashPaymentReadiness({
 }) {
   const receiveMixedTotal = getMixedPaymentTotal(receivePaymentForm.pagamentos);
   const receiveMixedDifference = Number((receiveMixedTotal - Number(selectedOrderTotal || 0)).toFixed(2));
+  const hasOrderItems = Array.isArray(selectedPendingOrder?.itens)
+    && selectedPendingOrder.itens.some((item) => Number(item.quantidade || 0) > 0);
+  const hasPaymentMethod = Boolean(receivePaymentForm?.metodoPagamento);
   const receivePaymentReady =
-    Boolean(caixa?.id && selectedPendingOrder?.id && canOperate) &&
+    Boolean(caixa?.id && selectedPendingOrder?.id && canOperate && hasOrderItems && hasPaymentMethod) &&
     (
       receivePaymentForm.metodoPagamento === "MISTO"
         ? Math.abs(receiveMixedDifference) < 0.009 && selectedOrderTotal > 0

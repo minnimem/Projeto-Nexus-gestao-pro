@@ -48,7 +48,8 @@ export function useDashboardShell({ session }) {
 
   useEffect(() => {
     if (!visibleModules.some((module) => module.value === active)) {
-      setActive(visibleModules[0].value || "overview");
+      const nextActive = visibleModules[0]?.value || "overview";
+      if (nextActive !== active) setActive(nextActive);
     }
   }, [active, visibleModules]);
 

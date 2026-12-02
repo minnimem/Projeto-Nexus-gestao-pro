@@ -8,7 +8,7 @@ export function useFiscalDocumentDownloads({
   setSavingOrderAction,
 }) {
   async function downloadDocumentField(pedido, config) {
-    const documento = getLatestFiscalDocument(pedido);
+    const documento = getLatestFiscalDocument(pedido) || {};
     if (!documento.id || !documento[config.availableField]) {
       setOrderMessage({ type: "error", text: config.unavailableMessage });
       return;
@@ -56,7 +56,7 @@ export function useFiscalDocumentDownloads({
   }
 
   async function handleDownloadFiscalDossiêr(pedido) {
-    const documento = getLatestFiscalDocument(pedido);
+    const documento = getLatestFiscalDocument(pedido) || {};
     if (!documento.id) {
       setOrderMessage({ type: "error", text: "Este pedido ainda não possui documento fiscal para dossie." });
       return;

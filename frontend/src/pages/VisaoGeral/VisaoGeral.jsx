@@ -86,10 +86,10 @@ export function VisaoGeral({ data, session, periodPreset = "month", periodRange 
         ),
     ),
   ];
-  const entregas = asList(data.logistica.entregas);
-  const rotas = asList(data.logistica.rotas);
-  const veiculos = asList(data.logistica.veiculos);
-  const entregadores = asList(data.logistica.entregadores);
+  const entregas = asList(data.logistica?.entregas);
+  const rotas = asList(data.logistica?.rotas);
+  const veiculos = asList(data.logistica?.veiculos);
+  const entregadores = asList(data.logistica?.entregadores);
   const usuarios = asList(data.usuarios);
   const ultimosPedidos = asList(vendas.ultimosPedidos).slice(0, 5);
   const {

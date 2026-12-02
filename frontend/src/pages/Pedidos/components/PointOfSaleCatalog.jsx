@@ -1,6 +1,5 @@
 import { formatNumber } from "../../../utils/formatters";
 import { PointOfSaleClientPicker } from "./PointOfSaleClientPicker";
-import { PointOfSaleDeliveryFields } from "./PointOfSaleDeliveryFields";
 import { PointOfSaleDiscountControl } from "./PointOfSaleDiscountControl";
 import { PointOfSaleProductPicker } from "./PointOfSaleProductPicker";
 import { PointOfSalePrioritySelect } from "./PointOfSalePrioritySelect";
@@ -14,15 +13,11 @@ export function PointOfSaleCatalog({
   cashMode,
   clientSearch,
   clientSearchRef,
-  deliveryAddress,
-  deliveryNote,
-  deliveryType,
   discount,
   discountAmount,
   discountMode,
   filteredClientes,
   filteredProducts,
-  paymentMethod,
   priority,
   productSearch,
   productSearchRef,
@@ -30,13 +25,9 @@ export function PointOfSaleCatalog({
   quoteValidity,
   selectedClienteId,
   setClientSearch,
-  setDeliveryAddress,
-  setDeliveryNote,
-  setDeliveryType,
   setDiscount,
   setDiscountAmount,
   setDiscountMode,
-  setPaymentMethod,
   setPriority,
   setProductSearch,
   setQuoteConditions,
@@ -52,7 +43,7 @@ export function PointOfSaleCatalog({
             {cashMode
               ?
               "Venda direta no caixa. Para receber venda do vendedor, use a lista de pagamentos acima."
-              : "Monte o pedido com cliente, forma de pagamento e desconto para o caixa receber."}
+              : "Escolha o cliente e os produtos; confira pagamento, entrega e total no carrinho."}
           </p>
         </div>
         <span>{cashMode && caixa ? `Caixa ${caixa.status}` : `${formatNumber(activeProducts.length)} produtos`}</span>
@@ -76,15 +67,6 @@ export function PointOfSaleCatalog({
           />
         )}
 
-        <PointOfSaleDeliveryFields
-          deliveryAddress={deliveryAddress}
-          deliveryNote={deliveryNote}
-          deliveryType={deliveryType}
-          setDeliveryAddress={setDeliveryAddress}
-          setDeliveryNote={setDeliveryNote}
-          setDeliveryType={setDeliveryType}
-        />
-
         <PointOfSaleDiscountControl
           discount={discount}
           discountAmount={discountAmount}
@@ -96,10 +78,8 @@ export function PointOfSaleCatalog({
 
         {!cashMode && (
           <PointOfSaleQuoteFields
-            paymentMethod={paymentMethod}
             quoteConditions={quoteConditions}
             quoteValidity={quoteValidity}
-            setPaymentMethod={setPaymentMethod}
             setQuoteConditions={setQuoteConditions}
             setQuoteValidity={setQuoteValidity}
           />

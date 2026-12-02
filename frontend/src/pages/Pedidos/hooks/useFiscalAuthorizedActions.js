@@ -50,7 +50,7 @@ export function useFiscalAuthorizedActions({
   }
 
   async function handleIssueFiscalCorrectionLetter(pedido) {
-    const documento = getLatestFiscalDocument(pedido);
+    const documento = getLatestFiscalDocument(pedido) || {};
     if (!documento.id || documento.status !== "AUTORIZADO" || documento.modelo !== "NFE") {
       setOrderMessage({ type: "error", text: "CC-e controlada exige NF-e autorizada." });
       return;

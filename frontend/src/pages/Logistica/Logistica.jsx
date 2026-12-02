@@ -64,8 +64,8 @@ export function Logistica({ data, session, onRefresh }) {
     showRouteStatusPanel,
     vehicleForm,
   } = useLogisticsPageState();
-  const rotas = asList(data.rotas);
-  const entregas = asList(data.entregas);
+  const rotas = asList(data.rotas).filter(Boolean);
+  const entregas = asList(data.entregas).filter(Boolean);
   const veiculos = asList(data.veiculos);
   const entregadores = asList(data.entregadores);
   const transportadoras = asList(data.transportadoras);

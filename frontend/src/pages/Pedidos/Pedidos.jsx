@@ -16,7 +16,7 @@ export function Pedidos({ data, session, onRefresh }) {
 
   return (
     <div className="dashboard-view sales-view">
-      <SalesViewTabs onChange={setView} view={view} />
+      <SalesViewTabs onChange={setView} session={session} view={view} />
       <SalesContextStrip activeSalesView={activeSalesView} salesContext={salesContext} />
 
       <PedidosContent

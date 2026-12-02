@@ -230,6 +230,7 @@ export function buildExecutiveReportViewModel({
 
   return {
     currentRevenue,
+    currentTicket,
     executiveEndKey,
     executiveHighlightCards,
     executiveInsightRows,

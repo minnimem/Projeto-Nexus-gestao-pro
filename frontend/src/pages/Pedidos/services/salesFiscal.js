@@ -9,7 +9,7 @@ export function getFiscalModelForOrder({
   getLatestFiscalDocument,
   pedido,
 }) {
-  return getLatestFiscalDocument(pedido).modelo || fiscalModelByOrder[pedido.id] || "NFE";
+  return getLatestFiscalDocument(pedido)?.modelo || fiscalModelByOrder[pedido.id] || "NFE";
 }
 
 export function buildFiscalActions({ fileActions, realActions, workflowActions }) {

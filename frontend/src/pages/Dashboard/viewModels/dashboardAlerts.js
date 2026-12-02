@@ -12,40 +12,41 @@ export function getAlertDismissKey(alert) {
 }
 
 function getAlertCounts(data) {
-  const produtos = asList(data.produtos);
-  const estoqueBaixoApi = asList(data.estoqueBaixo);
+  const safeData = data && typeof data === "object" ? data : {};
+  const produtos = asList(safeData.produtos);
+  const estoqueBaixoApi = asList(safeData.estoqueBaixo);
   const estoqueBaixoFallback = produtos.filter((produto) => {
     const estoque = Number(produto.estoqueAtual ?? produto.estoque ?? produto.quantidade ?? 0);
     const minimo = Number(produto.estoqueMinimo ?? produto.minimo ?? 0);
     return minimo > 0 && estoque <= minimo;
   });
-  const routes = asList(data.rotas).length > 0 ? asList(data.rotas) : asList(data.logistica.rotas);
+  const routes = asList(safeData.rotas).length > 0 ? asList(safeData.rotas) : asList(safeData.logistica?.rotas);
 
   return {
-    dueCommercialFollowUps: asList(data.followUpsComerciais).filter((item) =>
+    dueCommercialFollowUps: asList(safeData.followUpsComerciais).filter((item) =>
       item.status === "PENDENTE" && getLocalDateKey(item.proximaAcao) === getLocalDateKey(),
     ).length,
-    fiscalCertificateExpired: asList(data.configuracoesFiscais).filter((config) =>
+    fiscalCertificateExpired: asList(safeData.configuracoesFiscais).filter((config) =>
       config.ativo && config.certificadoValidoAte && isDateBeforeToday(config.certificadoValidoAte),
     ).length,
-    fiscalCertificateExpiring: asList(data.configuracoesFiscais).filter((config) =>
+    fiscalCertificateExpiring: asList(safeData.configuracoesFiscais).filter((config) =>
       config.ativo && config.certificadoValidoAte && isDateWithinNextDays(config.certificadoValidoAte, 30),
     ).length,
-    internalComms: asList(data.usuarios).filter((usuario) =>
+    internalComms: asList(safeData.usuarios).filter((usuario) =>
       usuario.ativo !== false
       && !usuario.bloqueado
       && (!usuario.filialId || !String(usuario.cargo || "").trim() || !String(usuario.departamento || "").trim()),
     ).length,
-    overdueCommercialFollowUps: asList(data.followUpsComerciais).filter((item) =>
+    overdueCommercialFollowUps: asList(safeData.followUpsComerciais).filter((item) =>
       item.status === "PENDENTE" && item.proximaAcao && isDateBeforeToday(item.proximaAcao),
     ).length,
-    overdueFinanceFollowUps: asList(data.followUps).filter((item) =>
+    overdueFinanceFollowUps: asList(safeData.followUps).filter((item) =>
       item.status === "PENDENTE" && item.proximaAcao && isDateBeforeToday(item.proximaAcao),
     ).length,
     overdueRoutes: routes.filter((rota) =>
       ["ABERTA", "EM_ANDAMENTO"].includes(String(rota.status || "")) && rota.dataRota && isDateBeforeToday(rota.dataRota),
     ).length,
-    pendingOrders: asList(data.pedidos).filter((pedido) =>
+    pendingOrders: asList(safeData.pedidos).filter((pedido) =>
       ["PENDENTE", "SEPARACAO", "SEPARADO"].includes(normalizeStatus(pedido.status)),
     ).length,
     stockLow: Math.max(estoqueBaixoApi.length, estoqueBaixoFallback.length),

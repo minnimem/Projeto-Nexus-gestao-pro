@@ -12,11 +12,11 @@ export function PointOfSaleDeliveryFields({
     <>
       <div className="form-control delivery-control">
         <span>Entrega</span>
-        <div className="delivery-options">
-          <button className={deliveryType === "RETIRADA_LOJA" ? "active" : ""} onClick={() => setDeliveryType("RETIRADA_LOJA")} type="button">
+        <div className="delivery-options" role="group" aria-label="Tipo de entrega">
+          <button aria-pressed={deliveryType === "RETIRADA_LOJA"} className={deliveryType === "RETIRADA_LOJA" ? "active" : ""} onClick={() => setDeliveryType("RETIRADA_LOJA")} type="button">
             <PackageCheck size={16} /> Retirar na loja
           </button>
-          <button className={deliveryType === "ENTREGA" ? "active" : ""} onClick={() => setDeliveryType("ENTREGA")} type="button">
+          <button aria-pressed={deliveryType === "ENTREGA"} className={deliveryType === "ENTREGA" ? "active" : ""} onClick={() => setDeliveryType("ENTREGA")} type="button">
             <Truck size={16} /> Entregar
           </button>
         </div>

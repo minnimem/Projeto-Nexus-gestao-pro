@@ -25,7 +25,6 @@ import { CashClosingReportSection } from "./components/CashClosingReportSection.
 import { CashHistorySection } from "./components/CashHistorySection.jsx";
 import { CashManagementPanel } from "./components/CashManagementPanel.jsx";
 import { CashMovementForm } from "./components/CashMovementForm.jsx";
-import { CashOpenForm } from "./components/CashOpenForm.jsx";
 import { CashOperationSummary } from "./components/CashOperationSummary.jsx";
 import { CashPendingOrdersSection } from "./components/CashPendingOrdersSection.jsx";
 import { CashRecentMovementsSection } from "./components/CashRecentMovementsSection.jsx";
@@ -168,7 +167,7 @@ export function Caixa({ data, session, onRefresh }) {
   }, [selectedPendingOrder?.id, setReceivePaymentForm]);
 
   useEffect(() => {
-    if (!caixa && cashView === "pdv") {
+    if (!caixa && cashView === "pedidos") {
       setCashView("movimentos");
     }
   }, [caixa, cashView]);
@@ -231,31 +230,18 @@ export function Caixa({ data, session, onRefresh }) {
           </select>
         </label>
       </section>
-      <CashOperationSummary
-        caixa={caixa}
-        cashStatusCards={cashStatusCards}
-        lastCashReceipt={lastCashReceipt}
-        paymentReportRows={paymentReportRows}
-        paymentReportTotal={paymentReportTotal}
-        session={session}
-        todayPaymentMovements={todayPaymentMovements}
-      />
-
-      {!caixa && cashView === "pdv" && (
-        <section className="panel open-cash-terminal">
-          <div>
-            <h2>Abrir caixa</h2>
-            <p>Informe o fundo inicial para liberar o PDV.</p>
-          </div>
-          <CashOpenForm
-            canOperate={canOperate}
-            onOpenCash={handleOpenCash}
-            openForm={openForm}
-            saving={saving}
-            setOpenForm={setOpenForm}
-          />
-        </section>
+      {cashView === "movimentos" && (
+        <CashOperationSummary
+          caixa={caixa}
+          cashStatusCards={cashStatusCards}
+          lastCashReceipt={lastCashReceipt}
+          paymentReportRows={paymentReportRows}
+          paymentReportTotal={paymentReportTotal}
+          session={session}
+          todayPaymentMovements={todayPaymentMovements}
+        />
       )}
+
       <CashViewSwitch
         caixa={caixa}
         cashExpanded={cashExpanded}
@@ -264,7 +250,7 @@ export function Caixa({ data, session, onRefresh }) {
         setCashView={setCashView}
       />
 
-      {cashView === "pdv" ? (
+      {cashView === "pedidos" ? (
         <>
           <PendingPaymentsPanel
             caixa={caixa}
@@ -280,7 +266,6 @@ export function Caixa({ data, session, onRefresh }) {
             onPaymentFormChange={setReceivePaymentForm}
             paymentForm={receivePaymentForm}
             pendingSearch={pendingSearch}
-            pedidosPendentes={branchScopedPendingOrders}
             receivingOrder={receivingOrder}
             selectedPendingOrder={selectedPendingOrder}
           />

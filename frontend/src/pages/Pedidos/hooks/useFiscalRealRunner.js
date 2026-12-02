@@ -4,7 +4,7 @@ export function useFiscalRealRunner({
   setSavingOrderAction,
 }) {
   function requireFiscalRealDocument(pedido, message) {
-    const documento = getLatestFiscalDocument(pedido);
+    const documento = getLatestFiscalDocument(pedido) || {};
     if (!documento.id) {
       setOrderMessage({ type: "error", text: message });
       return null;

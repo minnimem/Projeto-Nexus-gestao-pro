@@ -20,7 +20,7 @@ export function useFiscalStatusTracking({ getLatestFiscalDocument, session }) {
   }, [fiscalHistory]);
 
   function getFiscalStatus(pedido) {
-    return getLatestFiscalDocument(pedido).status || fiscalStatusByOrder[pedido.id] || "PENDENTE";
+    return getLatestFiscalDocument(pedido)?.status || fiscalStatusByOrder[pedido.id] || "PENDENTE";
   }
 
   function updateFiscalStatus(pedido, status) {

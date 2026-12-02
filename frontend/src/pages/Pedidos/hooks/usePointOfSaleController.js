@@ -97,6 +97,9 @@ export function usePointOfSaleController({
   const checkoutProps = getPointOfSaleCheckoutProps({
     cartActions,
     cashMode,
+    deliveryAddress: state.deliveryAddress,
+    deliveryNote: state.deliveryNote,
+    deliveryType: state.deliveryType,
     draftControls,
     lastSale: state.lastSale,
     message: state.message,

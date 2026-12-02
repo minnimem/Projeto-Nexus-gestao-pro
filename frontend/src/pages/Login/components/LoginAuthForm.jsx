@@ -21,14 +21,15 @@ export function LoginAuthForm({
   success,
 }) {
   const submitHandler = authMode === "recover"
-    onRecover
+    ? onRecover
     : authMode === "reset"
-      onResetPassword
+      ? onResetPassword
       : onSubmit;
+  const safeSubmitHandler = typeof submitHandler === "function" ? submitHandler : undefined;
 
   return (
     <section className="form-panel">
-      <form className="login-card" onSubmit={submitHandler}>
+      <form className="login-card" onSubmit={safeSubmitHandler}>
         <div className="secure">
           <ShieldCheck size={16} />
           API protegida por JWT

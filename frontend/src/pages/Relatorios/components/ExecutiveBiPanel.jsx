@@ -42,24 +42,26 @@ export function ExecutiveBiPanel({
           </button>
         </div>
       </div>
-      <div className="reconciliation-grid executive-bi-grid">
-        <div>
+      <div className="executive-bi-metrics">
+        <div className="executive-bi-metric">
           <span>Receita atual</span>
           <strong>{formatCurrency(currentRevenue)}</strong>
           <small>{formatDate(executiveStartKey)} até {formatDate(executiveEndKey)}</small>
         </div>
-        <div>
+        <div className="executive-bi-metric">
           <span>Período anterior</span>
           <strong>{formatCurrency(previousRevenue)}</strong>
           <small>{formatDate(previousStartKey)} até {formatDate(previousEndKey)}</small>
         </div>
-        <div>
+        <div className="executive-bi-metric">
           <span>Variação</span>
           <strong className={revenueVariation < 0 ? "danger-text" : "success-text"}>
             {revenueVariation >= 0 ? "+" : "-"}{formatPercent(revenueVariation)}%
           </strong>
           <small>Ticket médio {formatCurrency(currentTicket)}</small>
         </div>
+      </div>
+      <div className="executive-bi-highlights">
         {executiveHighlightCards.map((card) => (
           <div className={`executive-bi-card ${card.tone}`} key={card.label}>
             <span>{card.label}</span>

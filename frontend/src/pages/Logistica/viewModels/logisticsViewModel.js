@@ -7,6 +7,7 @@ import {
   getDeliveryOrderNumber,
   getRouteDeliveryCount,
   getRouteDriverName,
+  getRoutePaymentLabel,
   getRouteStatus,
   getRouteVehicleLabel,
 } from "./logisticsRouteDocuments";

@@ -1,9 +1,11 @@
 import { SALES_VIEWS } from "../constants/salesNavigation";
+import { canAccessModule } from "../../../utils/permissions";
 
-export function SalesViewTabs({ onChange, view }) {
+export function SalesViewTabs({ onChange, session, view }) {
+  const visibleViews = SALES_VIEWS.filter((item) => item.value !== "fiscal" || canAccessModule(session, "fiscal"));
   return (
     <div className="view-switch sales-module-switch" role="tablist" aria-label="Vendas">
-      {SALES_VIEWS.map((item) => {
+      {visibleViews.map((item) => {
         const Icon = item.icon;
         return (
           <button

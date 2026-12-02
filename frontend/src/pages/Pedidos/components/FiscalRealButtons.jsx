@@ -10,7 +10,7 @@ export function FiscalRealButtons({
   pedido,
   savingOrderAction,
 }) {
-  const documento = getLatestFiscalDocument(pedido);
+  const documento = getLatestFiscalDocument(pedido) || {};
   if (!documento.id) {
     return null;
   }

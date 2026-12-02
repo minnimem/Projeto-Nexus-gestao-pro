@@ -2,10 +2,11 @@ import { endpoints } from "../../../services/resources";
 import { safeApi } from "../../../utils/async";
 import { buildClientsFromOrders } from "../../../utils/customers";
 import { asList } from "../../../utils/formatters";
-import { normalizePerfil } from "../../../utils/permissions";
+import { canAccessModule, normalizePerfil } from "../../../utils/permissions";
 
 export async function loadOrdersData(session) {
   const canManageSalesGoals = ["ADMIN", "GERENTE"].includes(normalizePerfil(session.perfil));
+  const canAccessFiscal = canAccessModule(session, "fiscal");
   const [dashboard, produtos, clientes, pedidos, comissaoConfig, usuarios, followUpsComerciais, filiais, configuracoesFiscais] = await Promise.all([
     safeApi(endpoints.dashboard.pedidos(), {}),
     safeApi(endpoints.produtos.listar(), []),
@@ -15,11 +16,11 @@ export async function loadOrdersData(session) {
     canManageSalesGoals ? safeApi(endpoints.usuarios.listar(), []) : Promise.resolve([]),
     safeApi(endpoints.pedidos.followUps(), []),
     safeApi(endpoints.empresa.filiais(), []),
-    safeApi(endpoints.fiscal.configuracoes(), []),
+    canAccessFiscal ? safeApi(endpoints.fiscal.configuracoes(), []) : Promise.resolve([]),
   ]);
   const documentosFiscaisPorPedido = Object.fromEntries(
     Object.entries(
-      asList(pedidos).length > 0
+      canAccessFiscal && asList(pedidos).length > 0
         ? await safeApi(endpoints.fiscal.documentosPorPedidos(asList(pedidos).map((pedido) => pedido.id).filter(Boolean)), {})
         : {},
     ),

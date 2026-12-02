@@ -16,7 +16,7 @@ export function useCashRegisterState({ caixa, loadWarning }) {
   });
   const [closeForm, setCloseForm] = useState({ valorFechamento: "", observacao: "" });
   const [cashAction, setCashAction] = useState("");
-  const [cashView, setCashView] = useState(caixa ? "pdv" : "movimentos");
+  const [cashView, setCashView] = useState(caixa ? "pedidos" : "movimentos");
   const [cashExpanded, setCashExpanded] = useState(false);
   const [selectedCashReport, setSelectedCashReport] = useState(null);
   const [cashHistoryFilter, setCashHistoryFilter] = useState({

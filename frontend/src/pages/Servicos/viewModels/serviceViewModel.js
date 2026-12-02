@@ -19,7 +19,7 @@ export function parseServiceMarker(observacao = "", marker) {
 export function stripServiceMarkers(observacao = "") {
   return stripServicePriority(observacao)
     .replace(/\[Pecas:\s*[^\]]+\]\s*/gi, "")
-    .replace(/\[Evid(:e|\)ncias:\s*[^\]]+\]\s*/gi, "")
+    .replace(/\[Evid(?:ências|encias):\s*[^\]]+\]\s*/gi, "")
     .replace(/\[Assinatura cliente:\s*(SIM|NAO)\]\s*/gi, "")
     .trim();
 }

@@ -14,7 +14,7 @@ export function FiscalFileButtons({
   pedido,
   savingOrderAction,
 }) {
-  const documento = getLatestFiscalDocument(pedido);
+  const documento = getLatestFiscalDocument(pedido) || {};
   const actions = [
     {
       actionKey: "download-json",

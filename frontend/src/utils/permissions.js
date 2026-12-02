@@ -3,6 +3,7 @@ import { modules } from "../constants/modules.js";
 const moduleAccess = {
   overview: ["ADMIN", "GERENTE", "VENDEDOR", "OPERADOR_CAIXA", "ESTOQUISTA", "FINANCEIRO"],
   pedidos: ["ADMIN", "GERENTE", "VENDEDOR"],
+  fiscal: ["ADMIN", "GERENTE"],
   caixa: ["ADMIN", "GERENTE", "OPERADOR_CAIXA"],
   clientes: ["ADMIN", "GERENTE", "VENDEDOR"],
   servicos: ["ADMIN", "GERENTE", "VENDEDOR"],

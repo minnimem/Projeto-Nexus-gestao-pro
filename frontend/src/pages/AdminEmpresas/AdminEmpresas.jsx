@@ -80,10 +80,20 @@ export function AdminEmpresas({ data, onRefresh }) {
     empresas,
   });
   useEffect(() => {
-    if (!selectedCompanyId && empresas[0].id) {
+    if (!selectedCompanyId && empresas[0]?.id) {
       setSelectedCompanyId(empresas[0].id);
     }
   }, [empresas.length, selectedCompanyId]);
+
+  if (!selectedCompany) {
+    return (
+      <div className="dashboard-view">
+        <section className="panel empty-state">
+          Nenhuma empresa disponível para gerenciamento.
+        </section>
+      </div>
+    );
+  }
 
   function updatePlanDraft(field, value) {
     setPlanDraft((current) => ({ ...current, [field]: value }));

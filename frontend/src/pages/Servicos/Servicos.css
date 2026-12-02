@@ -227,10 +227,71 @@
 .service-priority-panel > section,
 .service-margin-panel > section,
 .service-evidence-panel > section {
+  min-width: 0;
+  display: grid;
+  align-content: start;
+  gap: 10px;
   border: 1px solid rgba(148, 163, 184, 0.16);
   border-radius: 8px;
   background: rgba(248, 250, 252, 0.82);
   padding: 14px;
+}
+
+/* Keep shared commercial components styled when Services is opened directly. */
+.service-margin-panel .commercial-priority-head,
+.service-evidence-panel .commercial-priority-head,
+.service-priority-panel .commercial-priority-head {
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding-bottom: 9px;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.service-margin-panel .commercial-priority-head span,
+.service-evidence-panel .commercial-priority-head span,
+.service-priority-panel .commercial-priority-head span,
+.service-margin-panel .commercial-priority-head small,
+.service-evidence-panel .commercial-priority-head small,
+.service-priority-panel .commercial-priority-head small {
+  display: block;
+}
+
+.service-margin-panel .commercial-priority-head span,
+.service-evidence-panel .commercial-priority-head span,
+.service-priority-panel .commercial-priority-head span {
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 950;
+  line-height: 1.35;
+}
+
+.service-margin-panel .commercial-priority-head small,
+.service-evidence-panel .commercial-priority-head small,
+.service-priority-panel .commercial-priority-head small {
+  flex: 0 0 auto;
+  color: #64748b;
+  font-size: 11px;
+  font-weight: 850;
+}
+
+.service-margin-panel .commercial-priority-empty,
+.service-evidence-panel .commercial-priority-empty,
+.service-priority-panel .commercial-priority-empty {
+  min-height: 70px;
+  display: grid;
+  place-items: center;
+  padding: 14px;
+  border: 1px dashed #cbd5e1;
+  border-radius: 9px;
+  color: #64748b;
+  background: #fff;
+  font-size: 12px;
+  font-weight: 800;
+  line-height: 1.5;
+  text-align: center;
 }
 
 .service-margin-panel {
@@ -426,8 +487,116 @@
   margin-bottom: 16px;
 }
 
+.service-kanban-board.commercial-kanban-board {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.service-kanban-board .commercial-kanban-column {
+  min-width: 0;
+  display: grid;
+  align-content: start;
+  gap: 10px;
+  padding: 12px;
+  border: 1px solid #dbe3ee;
+  border-radius: 12px;
+  background: #f8fafc;
+}
+
+.service-kanban-board .commercial-kanban-head {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 4px 8px;
+  align-items: baseline;
+  padding-bottom: 9px;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.service-kanban-board .commercial-kanban-head span,
+.service-kanban-board .commercial-kanban-head strong,
+.service-kanban-board .commercial-kanban-head small {
+  display: block;
+}
+
+.service-kanban-board .commercial-kanban-head span {
+  color: #64748b;
+  font-size: 11px;
+  font-weight: 950;
+  text-transform: uppercase;
+}
+
+.service-kanban-board .commercial-kanban-head strong {
+  color: var(--ink);
+  font-size: 14px;
+  font-weight: 950;
+}
+
+.service-kanban-board .commercial-kanban-head small {
+  grid-column: 1 / -1;
+  color: #0f766e;
+  font-size: 12px;
+  font-weight: 900;
+}
+
+.service-kanban-board .commercial-kanban-list {
+  display: grid;
+  gap: 8px;
+}
+
+.service-kanban-board .commercial-kanban-empty {
+  min-height: 76px;
+  display: grid;
+  place-items: center;
+  padding: 12px;
+  border: 1px dashed #cbd5e1;
+  border-radius: 9px;
+  color: #64748b;
+  background: #fff;
+  font-size: 12px;
+  font-weight: 800;
+  text-align: center;
+}
+
 .service-kanban-card {
   text-align: left;
+}
+
+.service-kanban-board .commercial-kanban-card {
+  width: 100%;
+  min-width: 0;
+  display: grid;
+  gap: 8px;
+  padding: 11px;
+  border: 1px solid #dbe3ee;
+  border-radius: 10px;
+  color: var(--ink);
+  background: #fff;
+  text-align: left;
+}
+
+.service-kanban-board .commercial-kanban-card > small {
+  overflow: hidden;
+  color: #64748b;
+  font-size: 11px;
+  font-weight: 800;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.service-kanban-board .commercial-kanban-card > strong {
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 900;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+.service-kanban-board .commercial-kanban-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 7px;
 }
 
 .service-priority-pill,
@@ -503,6 +672,49 @@
 .app-shell.theme-dark .service-order-summary {
   border-color: rgba(148, 163, 184, 0.16);
   background: rgba(15, 23, 42, 0.56);
+}
+
+.app-shell.theme-dark .service-margin-panel .commercial-priority-head,
+.app-shell.theme-dark .service-evidence-panel .commercial-priority-head,
+.app-shell.theme-dark .service-priority-panel .commercial-priority-head,
+.app-shell.theme-dark .service-kanban-board .commercial-kanban-head {
+  border-color: rgba(82, 102, 136, 0.42);
+}
+
+.app-shell.theme-dark .service-margin-panel .commercial-priority-head span,
+.app-shell.theme-dark .service-evidence-panel .commercial-priority-head span,
+.app-shell.theme-dark .service-priority-panel .commercial-priority-head span,
+.app-shell.theme-dark .service-kanban-board .commercial-kanban-head strong,
+.app-shell.theme-dark .service-kanban-board .commercial-kanban-card > strong {
+  color: #f8fbff;
+}
+
+.app-shell.theme-dark .service-margin-panel .commercial-priority-head small,
+.app-shell.theme-dark .service-evidence-panel .commercial-priority-head small,
+.app-shell.theme-dark .service-priority-panel .commercial-priority-head small,
+.app-shell.theme-dark .service-kanban-board .commercial-kanban-head span,
+.app-shell.theme-dark .service-kanban-board .commercial-kanban-card > small,
+.app-shell.theme-dark .service-kanban-board .commercial-kanban-empty {
+  color: #aab7cb;
+}
+
+.app-shell.theme-dark .service-kanban-board .commercial-kanban-column {
+  border-color: rgba(82, 102, 136, 0.46);
+  background: rgba(15, 23, 42, 0.7);
+}
+
+.app-shell.theme-dark .service-kanban-board .commercial-kanban-card,
+.app-shell.theme-dark .service-kanban-board .commercial-kanban-empty,
+.app-shell.theme-dark .service-margin-panel .commercial-priority-empty,
+.app-shell.theme-dark .service-evidence-panel .commercial-priority-empty,
+.app-shell.theme-dark .service-priority-panel .commercial-priority-empty {
+  color: #dbeafe;
+  border-color: rgba(82, 102, 136, 0.46);
+  background: rgba(17, 24, 39, 0.82);
+}
+
+.app-shell.theme-dark .service-kanban-board .commercial-kanban-head small {
+  color: #5eead4;
 }
 
 .app-shell.theme-dark .service-timeline-item,
@@ -583,4 +795,53 @@
 .app-shell.theme-dark .service-order-summary small,
 .app-shell.theme-dark .service-table-checklist label {
   color: rgba(226, 232, 240, 0.66);
+}
+
+@media (max-width: 1100px) {
+  .service-history-summary {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .service-kanban-board.commercial-kanban-board {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 760px) {
+  .service-history-filter {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .service-margin-panel,
+  .service-evidence-panel,
+  .service-priority-panel {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 560px) {
+  .service-history-filter,
+  .service-history-summary,
+  .service-kanban-board.commercial-kanban-board {
+    grid-template-columns: 1fr;
+  }
+
+  .service-recurrence-summary {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .service-recurrence-summary button {
+    grid-column: 1 / -1;
+  }
+
+  .service-parts-grid article,
+  .service-parts-total {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+
+  .service-parts-grid article > small,
+  .service-parts-total > small {
+    grid-column: 1 / -1;
+    text-align: left;
+  }
 }

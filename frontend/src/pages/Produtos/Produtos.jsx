@@ -38,7 +38,7 @@ export function Produtos({ data, onRefresh, session }) {
 
   return (
     <ProductInventoryPageContent
-      companyName={data.empresa.nome || "Nexus One"}
+      companyName={data.empresa?.nome || session?.empresa || "Nexus One"}
       inventoryTools={inventoryTools}
       pageActions={pageActions}
       pageState={pageState}

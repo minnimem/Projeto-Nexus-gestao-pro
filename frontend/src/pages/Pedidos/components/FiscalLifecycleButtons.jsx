@@ -14,7 +14,7 @@ export function FiscalLifecycleButtons({
   savingOrderAction,
 }) {
   const fiscalStatus = getFiscalStatus(pedido);
-  const documento = getLatestFiscalDocument(pedido);
+  const documento = getLatestFiscalDocument(pedido) || {};
 
   return (
     <>

@@ -145,6 +145,7 @@ export function Relatorios({ data, session }) {
   });
   const {
     currentRevenue,
+    currentTicket,
     executiveEndKey,
     executiveHighlightCards,
     executiveInsightRows,

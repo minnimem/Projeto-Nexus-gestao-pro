@@ -20,6 +20,7 @@ import { PermissionsOperationsPanel } from "./components/PermissionsOperationsPa
 import { RhRiskPlanPanel } from "./components/RhRiskPlanPanel";
 import { RoleGoalsPanel } from "./components/RoleGoalsPanel";
 import { WorkSchedulePanel } from "./components/WorkSchedulePanel";
+import { useCollaboratorsDashboardData } from "./hooks/useCollaboratorsDashboardData";
 import {
   getCollaboratorAccessTone,
   getCollaboratorAvatarUrl,

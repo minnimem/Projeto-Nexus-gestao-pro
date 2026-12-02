@@ -9,7 +9,6 @@ export function CashOrderPicker({
   pendingSearch,
   pendingSearchRef,
   selectedPendingOrder,
-  setShowOrderPicker,
 }) {
   return (
     <div className="cash-order-picker">
@@ -22,11 +21,6 @@ export function CashOrderPicker({
           placeholder="Buscar pedido, cliente ou vendedor"
         />
       </label>
-      <div className="cash-order-picker-hints">
-        <span><kbd>Setas</kbd> navegar</span>
-        <span><kbd>Enter</kbd> selecionar</span>
-        <span><kbd>Esc</kbd> fechar</span>
-      </div>
       <div className="pending-order-list" ref={pendingOrderListRef}>
         {filteredPendingOrders.length === 0 ? (
           <div className="empty-selection compact">Nenhum pagamento pendente encontrado.</div>
@@ -36,10 +30,7 @@ export function CashOrderPicker({
               className={String(selectedPendingOrder.id) === String(pedido.id) ? "pending-order active" : "pending-order"}
               data-order-id={pedido.id}
               key={pedido.id}
-              onClick={() => {
-                onSelectOrder(pedido.id);
-                setShowOrderPicker(false);
-              }}
+              onClick={() => onSelectOrder(pedido.id)}
               type="button"
             >
               <span>

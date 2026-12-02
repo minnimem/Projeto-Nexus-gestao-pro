@@ -99,7 +99,7 @@ export function LogisticsRouteTablePanel({
                   </td>
                   <td>
                     <strong>{getRouteDriverName(rota)}</strong>
-                    <small>{rota.entregador.telefone || "Sem telefone"}</small>
+                    <small>{rota.entregador?.telefone || "Sem telefone"}</small>
                   </td>
                   <td>{getRouteVehicleLabel(rota)}</td>
                   <td>{formatDate(rota.dataRota)}</td>

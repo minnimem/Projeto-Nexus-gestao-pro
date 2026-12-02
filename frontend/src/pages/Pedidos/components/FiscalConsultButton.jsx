@@ -6,7 +6,7 @@ export function FiscalConsultButton({
   pedido,
   savingOrderAction,
 }) {
-  if (!getLatestFiscalDocument(pedido).id) {
+  if (!getLatestFiscalDocument(pedido)?.id) {
     return null;
   }
 

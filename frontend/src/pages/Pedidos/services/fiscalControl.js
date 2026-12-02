@@ -21,9 +21,9 @@ export function getFiscalControlData({
       Valor: formatCurrency(pedido.valor),
       "Status pedido": pedido.status || "-",
       "Status fiscal": getFiscalStatus(pedido),
-      Protocolo: documento.protocolo || "-",
-      Chave: documento.chaveAcesso || "-",
-      "Última alteração": fiscalHistory.find((item) => String(item.orderId) === String(pedido.id)).data || "-",
+      Protocolo: documento?.protocolo || "-",
+      Chave: documento?.chaveAcesso || "-",
+      "Última alteração": fiscalHistory.find((item) => String(item.orderId) === String(pedido.id))?.data || "-",
     };
   });
   const fiscalHistoryRows = fiscalHistory.map((item) => ({

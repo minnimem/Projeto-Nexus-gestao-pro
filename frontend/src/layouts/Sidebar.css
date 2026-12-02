@@ -146,6 +146,8 @@
 }
 
 .sidebar-collapsed .sidebar-signal {
+  left: 14px;
+  width: 58px;
   min-height: 48px;
   padding: 0;
   place-items: center;
@@ -159,10 +161,15 @@
 }
 
 .sidebar-signal {
-  align-self: end;
+  position: fixed;
+  z-index: 30;
+  left: 14px;
+  bottom: 14px;
+  width: 216px;
+  box-sizing: border-box;
   display: grid;
   gap: 5px;
-  margin: 14px 0 0;
+  margin: 0;
   padding: 12px;
   border: 1px solid #e3ebf8;
   border-radius: 10px;
@@ -300,6 +307,16 @@
   .sidebar nav button {
     padding-inline: 8px;
     font-size: 11px;
+  }
+
+  .sidebar-signal {
+    left: 10px;
+    width: 196px;
+  }
+
+  .sidebar-collapsed .sidebar-signal {
+    left: 14px;
+    width: 50px;
   }
 }
 

@@ -13,8 +13,8 @@ export function FinanceReconciliationSummary({
   session,
   vendasCaixaDiff,
 }) {
-  const actionPlan = reconciliationActionPlan.length > 0
-    reconciliationActionPlan
+  const actionPlan = Array.isArray(reconciliationActionPlan) && reconciliationActionPlan.length > 0
+    ? reconciliationActionPlan
     : [{
         key: "reconciled",
         severity: "success",

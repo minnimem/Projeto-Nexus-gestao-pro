@@ -10,8 +10,8 @@ import { asList } from "../../../utils/formatters.js";
 export function useAdminCompaniesState({ data, selectedCompanyId }) {
   const empresas = asList(data.empresas || data);
   const selectedCompany = empresas.find((empresa) => String(empresa.id) === String(selectedCompanyId)) || empresas[0] || null;
-  const selectedLiberations = asList(selectedCompany.liberacoes);
-  const commercialHistory = asList(selectedCompany.historicoComercial);
+  const selectedLiberations = asList(selectedCompany?.liberacoes);
+  const commercialHistory = asList(selectedCompany?.historicoComercial);
   const selectedLiberationRows = liberationModules.map((module) => {
     const release = selectedLiberations.find((item) => item.modulo === module.modulo) || {};
     return {
@@ -98,7 +98,7 @@ export function useAdminCompaniesState({ data, selectedCompanyId }) {
       };
     });
     setReleaseDrafts(nextDrafts);
-  }, [selectedCompany.id]);
+  }, [selectedCompany?.id]);
 
   return {
     commercialHistory,

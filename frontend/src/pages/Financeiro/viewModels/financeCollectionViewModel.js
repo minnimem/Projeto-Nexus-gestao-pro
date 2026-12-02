@@ -100,7 +100,7 @@ export function createFinanceCollectionViewModel({
       risco,
       quantidade: items.length,
       total: items.reduce((sum, item) => sum + Number(item.total || 0), 0),
-      classe: items[0].classe || (risco === "Crítico" ? "danger" : risco === "Alto" ? "warning" : risco === "Médio" ? "info" : "success"),
+      classe: items[0]?.classe || (risco === "Crítico" ? "danger" : risco === "Alto" ? "warning" : risco === "Médio" ? "info" : "success"),
     };
   });
   const cobrancaRows = cobrancaPorCliente.map((item) => ({

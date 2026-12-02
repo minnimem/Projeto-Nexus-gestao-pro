@@ -16,9 +16,9 @@ export function getSalesAnalyticsData({
   const maxSaleValue = Math.max(...chartRows.map((item) => item.value), 1);
   const totalChartValue = chartRows.reduce((total, item) => total + item.value, 0);
   const averageChartValue = chartRows.length > 0 ? totalChartValue / chartRows.length : 0;
-  const bestChartPeriod = chartRows.reduce((best, item) => (item.value > Number(best.value || 0) ? item : best), null);
-  const firstChartValue = Number(chartRows[0].value || 0);
-  const lastChartValue = Number(chartRows[chartRows.length - 1].value || 0);
+  const bestChartPeriod = chartRows.reduce((best, item) => (item.value > Number(best?.value || 0) ? item : best), null);
+  const firstChartValue = Number(chartRows[0]?.value || 0);
+  const lastChartValue = Number(chartRows[chartRows.length - 1]?.value || 0);
   const chartTrendPercent = firstChartValue > 0 ? ((lastChartValue - firstChartValue) / firstChartValue) * 100 : null;
   const chartInsights = [
     {

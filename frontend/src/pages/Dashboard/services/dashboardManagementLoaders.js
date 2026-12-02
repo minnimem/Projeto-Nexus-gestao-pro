@@ -2,6 +2,7 @@ import { endpoints } from "../../../services/resources";
 import { safeApi } from "../../../utils/async";
 import {
   canAccessModule,
+  canPerform,
   isAdminPerfil,
   isMasterPerfil,
   isPrivilegedPerfil,
@@ -48,7 +49,7 @@ export async function loadReportsData(session) {
       : Promise.resolve([]),
   ]);
 
-  const documentosFiscaisPorPedido = pedidos.length > 0
+  const documentosFiscaisPorPedido = canAccessModule(session, "fiscal") && pedidos.length > 0
     ? await safeApi(endpoints.fiscal.documentosPorPedidos(pedidos.map((pedido) => pedido.id).filter(Boolean)), {})
     : {};
 
@@ -65,8 +66,8 @@ export async function loadUsersData(session) {
     safeApi(endpoints.empresa.plano(), null),
     safeApi(endpoints.empresa.filiais(), []),
     safeApi(endpoints.empresa.contratos(), []),
-    safeApi(endpoints.fiscal.configuracoes(), []),
-    safeApi(endpoints.empresa.liberacoes(), []),
+    canAccessModule(session, "fiscal") ? safeApi(endpoints.fiscal.configuracoes(), []) : Promise.resolve([]),
+    canPerform(session, "managePlans") ? safeApi(endpoints.empresa.liberacoes(), []) : Promise.resolve([]),
     isMasterPerfil(session.perfil) ? safeApi(endpoints.empresa.masterEmpresas(), []) : Promise.resolve([]),
   ]);
 

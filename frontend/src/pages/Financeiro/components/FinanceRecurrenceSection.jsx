@@ -51,7 +51,7 @@ export function FinanceRecurrenceSection({
         </div>
         <div>
           <span>Próxima</span>
-          <strong>{nextRecurrences[0].proximaGeracao ? formatDate(nextRecurrences[0].proximaGeracao) : "-"}</strong>
+          <strong>{nextRecurrences[0]?.proximaGeracao ? formatDate(nextRecurrences[0].proximaGeracao) : "-"}</strong>
         </div>
       </div>
 

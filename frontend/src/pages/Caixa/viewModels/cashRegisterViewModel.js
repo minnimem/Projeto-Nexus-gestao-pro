@@ -1,4 +1,4 @@
-import { asList, formatCurrency, getLocalDateKey } from "../../../utils/formatters.js";
+import { asList, formatCurrency, formatDateTime, getLocalDateKey } from "../../../utils/formatters.js";
 import { getMixedPaymentObservation, getPaymentMethodLabel } from "../../../utils/payments.js";
 
 export function matchesCashBranchFilter(item, cashBranchFilter) {
@@ -40,6 +40,27 @@ export function createCashMovementRows(caixa) {
     Valor: formatCurrency(movimento.valor || 0),
     Observação: getMixedPaymentObservation(movimento.observacao) || movimento.observacao || "-",
   }));
+}
+
+export function createCashSalesRows(caixa, pedidos) {
+  const pedidosPorId = new Map(asList(pedidos).map((pedido) => [String(pedido.id), pedido]));
+  return asList(caixa?.movimentos)
+    .filter((movimento) => movimento.tipo === "VENDA" && movimento.pedidoId)
+    .sort((a, b) => new Date(a.dataMovimento || 0) - new Date(b.dataMovimento || 0))
+    .map((movimento, index) => {
+      const pedido = pedidosPorId.get(String(movimento.pedidoId));
+      const itens = asList(pedido?.itens)
+        .map((item) => `${Number(item.quantidade || 0)}× ${item.produto || item.nome || "Produto"}`)
+        .join(", ");
+
+      return {
+        sequencia: index + 1,
+        cliente: pedido?.cliente || "Cliente não informado",
+        produtos: itens || "Produtos não disponíveis",
+        horario: formatDateTime(movimento.dataMovimento),
+        valor: formatCurrency(movimento.valor),
+      };
+    });
 }
 
 export function filterCashHistory(branchScopedCashHistory, cashHistoryFilter) {

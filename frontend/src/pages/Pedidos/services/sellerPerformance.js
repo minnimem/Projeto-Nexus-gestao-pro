@@ -9,20 +9,23 @@ export function getSellerPerformance({
   sellerRankingFilter,
   sellers,
 }) {
-  const commissionRate = commissionPercent / 100;
+  const commissionRate = Number(commissionPercent || 0) / 100;
+  const safeSellers = Array.isArray(sellers) ? sellers.filter(Boolean) : [];
+  const safeOrders = Array.isArray(branchScopedOrders) ? branchScopedOrders.filter(Boolean) : [];
+  const safeFilter = sellerRankingFilter || {};
   const sellerByName = new Map();
-  sellers.forEach((usuario) => {
+  safeSellers.forEach((usuario) => {
     [usuario.nome, usuario.login].filter(Boolean).forEach((value) => {
       sellerByName.set(String(value).toLowerCase(), usuario);
     });
   });
 
-  const rankingSales = branchScopedOrders.filter((pedido) => {
+  const rankingSales = safeOrders.filter((pedido) => {
     if (!commissionStatuses.has(String(pedido.status || ""))) return false;
     const saleKey = getLocalDateKey(pedido.data);
     if (!saleKey) return false;
-    if (sellerRankingFilter.inicio && saleKey < sellerRankingFilter.inicio) return false;
-    if (sellerRankingFilter.fim && saleKey > sellerRankingFilter.fim) return false;
+    if (safeFilter.inicio && saleKey < safeFilter.inicio) return false;
+    if (safeFilter.fim && saleKey > safeFilter.fim) return false;
     return true;
   });
   const sellerCommissionSummary = Array.from(
@@ -35,7 +38,7 @@ export function getSellerPerformance({
         pedidos: 0,
         total: 0,
         comissao: 0,
-        meta: Number(usuario.metaVendas || 0),
+        meta: Number(usuario?.metaVendas || 0),
         atingimento: 0,
         faltam: 0,
         filiais: new Set(),

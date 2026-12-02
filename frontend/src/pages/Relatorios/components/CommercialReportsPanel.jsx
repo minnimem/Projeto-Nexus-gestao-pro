@@ -168,10 +168,19 @@ export function CommercialReportsPanel({
           ) : (
             productSalesReportRows.slice(0, 8).map((row) => (
               <article key={`${row.Posicao}-${row.Produto}`}>
-                <span>#{row.Posicao}</span>
-                <strong>{row.Produto}</strong>
-                <small>{row.Receita} / {row.Quantidade} un.</small>
-                <small>{row.Acao}</small>
+                <span className="product-sales-rank">#{row.Posicao}</span>
+                <div className="product-sales-detail">
+                  <strong>{row.Produto}</strong>
+                  <small>{row.Acao}</small>
+                </div>
+                <div className="product-sales-stat">
+                  <span>Quantidade</span>
+                  <strong>{row.Quantidade} un.</strong>
+                </div>
+                <div className="product-sales-stat revenue">
+                  <span>Receita</span>
+                  <strong>{row.Receita}</strong>
+                </div>
               </article>
             ))
           )}

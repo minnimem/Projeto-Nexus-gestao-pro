@@ -17,6 +17,7 @@ import {
   createCashHistoryRows,
   createCashHistoryTotals,
   createCashMovementRows,
+  createCashSalesRows,
   filterCashHistory,
   filterPendingCashOrders,
   getSelectedPendingCashOrder,
@@ -91,6 +92,13 @@ export function useCashRegisterDashboardData({
     }, new Map()).values(),
   ).sort((a, b) => b.total - a.total);
   const paymentReportTotal = paymentReportRows.reduce((total, row) => total + row.total, 0);
+  const todaySalesOrders = asList(data.pedidos).filter((pedido) => {
+    const status = normalizeStatus(pedido.status);
+    return getLocalDateKey(pedido.data) === todayKey
+      && !["ORCAMENTO", "CANCELADO", "CANCELADA"].includes(status)
+      && matchesCashBranchFilter(pedido, cashBranchFilter);
+  });
+  const todaySalesTotal = todaySalesOrders.reduce((total, pedido) => total + Number(pedido.valor || 0), 0);
   const cashStatusCards = [
     {
       label: "Status",
@@ -116,10 +124,17 @@ export function useCashRegisterDashboardData({
       detail: `${formatCurrency(totalEntradasCaixa)} em entradas`,
       tone: "info",
     },
+    {
+      label: "Vendas hoje",
+      value: formatCurrency(todaySalesTotal),
+      detail: `${formatNumber(todaySalesOrders.length)} venda(s) no dia`,
+      tone: "success",
+    },
   ];
   const displayedCashReport = selectedCashReport || caixa;
   const cashClosingRows = createCashClosingRows(displayedCashReport);
   const cashMovementRows = createCashMovementRows(caixa || {});
+  const cashSalesRows = createCashSalesRows(caixa, data.pedidos);
   const filteredCashHistory = filterCashHistory(branchScopedCashHistory, cashHistoryFilter);
   const cashHistoryTotals = createCashHistoryTotals(filteredCashHistory);
   const cashHistoryRows = createCashHistoryRows(filteredCashHistory);
@@ -151,6 +166,7 @@ export function useCashRegisterDashboardData({
     cashHistoryRows,
     cashHistoryTotals,
     cashMovementRows,
+    cashSalesRows,
     cashStatusCards,
     clientes,
     closeConciliationRows,
