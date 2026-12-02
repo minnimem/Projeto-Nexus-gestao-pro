@@ -9,12 +9,15 @@ import org.slf4j.LoggerFactory;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Service;
+import org.springframework.web.context.request.RequestContextHolder;
+import org.springframework.web.context.request.ServletRequestAttributes;
 
 import java.util.List;
 
 @Service
 public class AuditoriaService {
 
+    public static final String REQUEST_AUDIT_ATTRIBUTE = "nexus.audit.recorded";
     private static final Logger log = LoggerFactory.getLogger(AuditoriaService.class);
 
     private final AuditoriaEventoRepository repository;
@@ -35,7 +38,9 @@ public class AuditoriaService {
 
             preencherUsuarioAtual(evento);
 
-            return repository.save(evento);
+            AuditoriaEvento salvo = repository.save(evento);
+            marcarRequisicaoAuditada();
+            return salvo;
         } catch (Exception ex) {
             log.warn("Falha ao registrar auditoria {} / {}. A operacao principal foi mantida.", modulo, acao, ex);
             return null;
@@ -56,11 +61,59 @@ public class AuditoriaService {
             evento.setRota(rota);
             preencherUsuarioAtual(evento);
 
-            return repository.save(evento);
+            AuditoriaEvento salvo = repository.save(evento);
+            marcarRequisicaoAuditada();
+            return salvo;
         } catch (Exception ex) {
             log.warn("Falha ao registrar auditoria de exclusao {} / {}. A operacao principal foi mantida.",
                     entidade, registroId, ex);
             return null;
+        }
+    }
+
+    public AuditoriaEvento registrarAutenticacao(String login, boolean sucesso, Usuario usuario) {
+        try {
+            AuditoriaEvento evento = new AuditoriaEvento();
+            evento.setModulo("Autenticacao");
+            evento.setAcao(sucesso ? "LOGIN_SUCESSO" : "LOGIN_FALHA");
+            evento.setDescricao(sucesso ? "Login realizado com sucesso" : "Tentativa de login sem sucesso");
+            evento.setMetodoHttp("POST");
+            evento.setRota("/auth/login");
+            evento.setUsuarioLogin(usuario != null ? usuario.getLogin() : login);
+            if (usuario != null) {
+                preencherDadosUsuario(evento, usuario);
+            }
+            AuditoriaEvento salvo = repository.save(evento);
+            marcarRequisicaoAuditada();
+            return salvo;
+        } catch (Exception ex) {
+            log.warn("Falha ao registrar auditoria de autenticacao para {}.", login, ex);
+            return null;
+        }
+    }
+
+    public AuditoriaEvento registrarOperacaoHttp(String modulo, String acao, String descricao,
+                                                  String metodoHttp, String rota) {
+        try {
+            AuditoriaEvento evento = new AuditoriaEvento();
+            evento.setModulo(modulo);
+            evento.setAcao(acao);
+            evento.setDescricao(descricao);
+            evento.setMetodoHttp(metodoHttp);
+            evento.setRota(rota);
+            preencherUsuarioAtual(evento);
+            AuditoriaEvento salvo = repository.save(evento);
+            marcarRequisicaoAuditada();
+            return salvo;
+        } catch (Exception ex) {
+            log.warn("Falha ao registrar auditoria HTTP {} {}.", metodoHttp, rota, ex);
+            return null;
+        }
+    }
+
+    private void marcarRequisicaoAuditada() {
+        if (RequestContextHolder.getRequestAttributes() instanceof ServletRequestAttributes attributes) {
+            attributes.getRequest().setAttribute(REQUEST_AUDIT_ATTRIBUTE, Boolean.TRUE);
         }
     }
 

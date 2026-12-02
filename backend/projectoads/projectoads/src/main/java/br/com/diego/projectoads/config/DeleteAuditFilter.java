@@ -28,15 +28,26 @@ public class DeleteAuditFilter extends OncePerRequestFilter {
                                     FilterChain filterChain) throws ServletException, IOException {
         filterChain.doFilter(request, response);
 
-        if (!"DELETE".equalsIgnoreCase(request.getMethod()) || response.getStatus() < 200 || response.getStatus() >= 300) {
+        String method = request.getMethod().toUpperCase(Locale.ROOT);
+        if (!List.of("POST", "PUT", "PATCH", "DELETE").contains(method)
+                || response.getStatus() < 200 || response.getStatus() >= 300
+                || Boolean.TRUE.equals(request.getAttribute(AuditoriaService.REQUEST_AUDIT_ATTRIBUTE))) {
             return;
         }
 
         String rota = request.getRequestURI();
-        auditoriaService.registrarExclusao(
-                resolverEntidade(rota),
-                resolverRegistroId(rota),
-                null,
+        String entidade = resolverEntidade(rota);
+        if ("DELETE".equals(method)) {
+            auditoriaService.registrarExclusao(entidade, resolverRegistroId(rota), null, rota);
+            return;
+        }
+
+        String acao = "POST".equals(method) ? "CRIAR" : "ALTERAR";
+        auditoriaService.registrarOperacaoHttp(
+                entidade,
+                acao,
+                "Operação concluída via " + method + " " + rota,
+                method,
                 rota
         );
     }

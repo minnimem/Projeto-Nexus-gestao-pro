@@ -65,11 +65,14 @@ public class UsuarioService {
     // =========================
     // LOGIN SEGURO + JWT SAAS
     // =========================
-    @Transactional
+    @Transactional(noRollbackFor = BusinessException.class)
     public Map<String, Object> login(@Valid LoginRequest request, String ip) {
 
-        Usuario usuario = repository.findByLoginIgnoreCase(request.login())
-                .orElseThrow(() -> new BusinessException("Login ou senha inválidos"));
+        Usuario usuario = repository.findByLoginIgnoreCase(request.login()).orElse(null);
+        if (usuario == null) {
+            registrarAuditoria(request.login(), false, ip);
+            throw new BusinessException("Login ou senha inválidos");
+        }
 
         validarBloqueio(usuario, request.login(), ip);
 
@@ -90,7 +93,6 @@ public class UsuarioService {
             repository.save(usuario);
 
             registrarAuditoria(request.login(), true, ip);
-            auditoriaService.registrar("Autenticacao", "LOGIN_SUCESSO", "Login realizado com sucesso", usuario.getId());
 
             // IMPORTANTE: gera token com usuarioId, empresaId e perfil.
             String token = jwtService.gerarToken(usuario);
@@ -183,6 +185,8 @@ public class UsuarioService {
         loginAuditoriaRepository.save(
                 new LoginAuditoria(login, sucesso, ip, LocalDateTime.now())
         );
+        Usuario usuario = repository.findByLoginIgnoreCase(login).orElse(null);
+        auditoriaService.registrarAutenticacao(login, sucesso, usuario);
     }
 
     // =========================

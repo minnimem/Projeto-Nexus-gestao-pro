@@ -86,6 +86,7 @@ public class PedidoService {
         this.auditoriaService = auditoriaService;
     }
 
+    @Transactional(readOnly = true)
     public Map<String, Object> getDashboard(LocalDate inicio, LocalDate fim) {
         UUID empresaId = empresaAtualId(usuarioAtual());
 
@@ -184,6 +185,7 @@ public class PedidoService {
         return dados;
     }
 
+    @Transactional(readOnly = true)
     public Map<String, Object> getDashboardUsuario(UUID usuarioId, LocalDate inicio, LocalDate fim) {
         UUID empresaId = empresaAtualId(usuarioAtual());
         validarUsuarioDaEmpresa(usuarioId, empresaId);

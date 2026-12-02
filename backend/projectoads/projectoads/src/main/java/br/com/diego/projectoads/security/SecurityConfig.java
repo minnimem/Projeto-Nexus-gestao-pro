@@ -1,7 +1,9 @@
 package br.com.diego.projectoads.security;
 
+import br.com.diego.projectoads.config.DeleteAuditFilter;
 import br.com.diego.projectoads.service.JwtFilter;
 import org.springframework.beans.factory.annotation.Value;
+import org.springframework.boot.web.servlet.FilterRegistrationBean;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.security.authentication.AuthenticationManager;
@@ -25,17 +27,20 @@ import java.util.List;
 public class SecurityConfig {
 
     private final JwtFilter jwtFilter;
+    private final DeleteAuditFilter deleteAuditFilter;
     private final CustomUserDetailsService customUserDetailsService;
     private final PasswordEncoder passwordEncoder;
     private final List<String> allowedOrigins;
 
     public SecurityConfig(
             JwtFilter jwtFilter,
+            DeleteAuditFilter deleteAuditFilter,
             CustomUserDetailsService customUserDetailsService,
             PasswordEncoder passwordEncoder,
             @Value("${nexus.security.allowed-origins:http://localhost:5173,http://localhost:5174,http://127.0.0.1:5173,http://127.0.0.1:5174}") String allowedOrigins
     ) {
         this.jwtFilter = jwtFilter;
+        this.deleteAuditFilter = deleteAuditFilter;
         this.customUserDetailsService = customUserDetailsService;
         this.passwordEncoder = passwordEncoder;
         this.allowedOrigins = List.of(allowedOrigins.split(","))
@@ -81,7 +86,8 @@ public class SecurityConfig {
                 .httpBasic(httpBasic -> httpBasic.disable())
                 .formLogin(formLogin -> formLogin.disable())
                 .logout(logout -> logout.disable())
-                .addFilterBefore(jwtFilter, UsernamePasswordAuthenticationFilter.class);
+                .addFilterBefore(jwtFilter, UsernamePasswordAuthenticationFilter.class)
+                .addFilterAfter(deleteAuditFilter, JwtFilter.class);
 
         return http.build();
     }
@@ -97,6 +103,13 @@ public class SecurityConfig {
     @Bean
     public AuthenticationManager authenticationManager(AuthenticationConfiguration config) throws Exception {
         return config.getAuthenticationManager();
+    }
+
+    @Bean
+    public FilterRegistrationBean<DeleteAuditFilter> deleteAuditFilterRegistration(DeleteAuditFilter filter) {
+        FilterRegistrationBean<DeleteAuditFilter> registration = new FilterRegistrationBean<>(filter);
+        registration.setEnabled(false);
+        return registration;
     }
 
     @Bean
